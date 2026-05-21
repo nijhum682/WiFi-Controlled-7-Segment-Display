@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "author": "Fixed ESP32 7-seg",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-text", "id": "text1", "top": -80, "left": 0, "attrs": { "text": "2207111" } },
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-7segment",
+      "id": "sevseg1",
+      "top": -23.82,
+      "left": 177.88,
+      "attrs": { "common": "cathode" }
+    }
+  ],
+  "connections": [
+    [ "esp:GND.1", "sevseg1:COM.1", "black", [] ],
+    [
+      "sevseg1:A",
+      "esp:D23",
+      "green",
+      [ "v-41.38", "h-78.92", "v0", "h0", "v0", "h0", "v76.8", "h-19.2", "v0", "h0", "v0", "h0" ]
+    ],
+    [
+      "sevseg1:B",
+      "esp:D22",
+      "green",
+      [ "v-22.18", "h-78.92", "v0", "h0", "v0", "h0", "v0", "h0", "v0", "h28.8", "v57.6" ]
+    ],
+    [ "sevseg1:C", "esp:D21", "green", [ "v15.38", "h-107.72" ] ],
+    [ "sevseg1:D", "esp:D19", "green", [ "v19.2", "h-86.4" ] ],
+    [ "sevseg1:E", "esp:D18", "green", [ "v0" ] ],
+    [ "sevseg1:F", "esp:D4", "green", [ "v-8.76", "h-76.8", "v153.6" ] ],
+    [ "sevseg1:G", "esp:D5", "green", [ ] ]
+  ],
+  "dependencies": {}
+}
